@@ -19,7 +19,7 @@ public class TwoPlayerCtrl extends Dynawheels {
                     gamepad1.right_stick_x != 0
             ) {
                 drivetrain.drive(
-                        gamepad1.left_stick_y,
+                        -gamepad1.left_stick_y,
                         gamepad1.left_stick_x,
                         gamepad1.right_stick_x
                 );
@@ -34,13 +34,25 @@ public class TwoPlayerCtrl extends Dynawheels {
 
             if (gamepad2.rightTriggerWasPressed()) shooter.start();
             else if (gamepad2.yWasPressed()) shooter.reverse();
-            else if (gamepad2.rightBumperWasPressed()) shooter.stop();
+            else if (gamepad2.rightBumperWasPressed()) {
+                shooter.stop();
+                pollenStopper.down();
+                headLight.off();
+            }
 
-            if (gamepad2.dpadUpWasPressed()) pollenStopper.up();
-            else if (gamepad2.dpadDownWasPressed()) pollenStopper.down();
+            if (gamepad1.yWasPressed()) shooter.setPower(shooter.getPower() + 0.01);
+            else if (gamepad1.aWasPressed()) shooter.setPower(shooter.getPower() - 0.01);
+
+            if (gamepad2.dpadUpWasPressed() && shooter.isRunning()) {
+                pollenStopper.up();
+                headLight.pollenLightOn();
+            }
+            else if (gamepad2.dpadDownWasPressed()) {
+                pollenStopper.down();
+                headLight.off();
+            }
 
             telemetry.update();
-            sleep(50);
         }
     }
 }

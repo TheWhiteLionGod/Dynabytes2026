@@ -20,14 +20,13 @@ public class TestShooter extends Dynawheels {
             else roller.stop();
 
             if (gamepad1.rightTriggerWasPressed()) shooter.start();
-            else if (gamepad1.yWasPressed()) shooter.reverse();
             else if (gamepad1.rightBumperWasPressed()) shooter.stop();
 
-            if (gamepad1.xWasPressed()) pollenStopper.up();
-            else if (gamepad1.bWasPressed()) pollenStopper.down();
+            if (gamepad1.dpadUpWasPressed()) pollenStopper.up();
+            else if (gamepad1.dpadDownWasPressed()) pollenStopper.down();
 
-            if (gamepad1.dpadUpWasPressed()) shooter.setPower(shooter.getPower() + 0.01);
-            else if (gamepad1.dpadDownWasPressed()) shooter.setPower(shooter.getPower() - 0.01);
+            if (gamepad1.yWasPressed()) shooter.setPower(shooter.getPower() + 0.01);
+            else if (gamepad1.aWasPressed()) shooter.setPower(shooter.getPower() - 0.01);
 
             telemetry.addData("Shooter Power", shooter.getPower());
             telemetry.update();

@@ -15,8 +15,8 @@ public class RobotDrive {
         FR = hardwareMap.get(DcMotorEx.class, "FR");
         BR = hardwareMap.get(DcMotorEx.class, "BR");
 
-        BR.setDirection(DcMotorEx.Direction.REVERSE);
-        FR.setDirection(DcMotorEx.Direction.REVERSE);
+        BL.setDirection(DcMotorEx.Direction.REVERSE);
+        FL.setDirection(DcMotorEx.Direction.REVERSE);
 
         BL.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
         FL.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
@@ -28,27 +28,26 @@ public class RobotDrive {
     }
 
     public void drive(double forward, double strafe, double turn) {
-        double frontLeft = forward + strafe - turn;
-        double backLeft = forward - strafe - turn;
-        double frontRight = forward - strafe + turn;
-        double backRight = forward + strafe + turn;
+        double frontLeftPower  = forward + strafe + turn;
+        double frontRightPower = forward - strafe - turn;
+        double backLeftPower   = forward - strafe + turn;
+        double backRightPower  = forward + strafe - turn;
 
-        double max = Math.max(
-                Math.max(Math.abs(frontLeft), Math.abs(backLeft)),
-                Math.max(Math.abs(frontRight), Math.abs(backRight))
-        );
+        double max = Math.max(Math.abs(frontLeftPower), Math.abs(frontRightPower));
+        max = Math.max(max, Math.abs(backLeftPower));
+        max = Math.max(max, Math.abs(backRightPower));
 
         if (max > 1.0) {
-            frontLeft /= max;
-            backLeft /= max;
-            frontRight /= max;
-            backRight /= max;
+            frontLeftPower  /= max;
+            frontRightPower /= max;
+            backLeftPower   /= max;
+            backRightPower  /= max;
         }
 
-        BL.setPower(backLeft);
-        FL.setPower(frontLeft);
-        FR.setPower(frontRight);
-        BR.setPower(backRight);
+        FL.setPower(frontLeftPower);
+        FR.setPower(frontRightPower);
+        BL.setPower(backLeftPower);
+        BR.setPower(backRightPower);
 
         telemetry.addData("Drivetrain", "Moving");
     }

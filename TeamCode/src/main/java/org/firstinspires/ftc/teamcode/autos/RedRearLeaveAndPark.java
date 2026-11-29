@@ -15,13 +15,10 @@ public class RedRearLeaveAndPark extends Dynawheels {
     @Override
     public void run() {
         drivetrain.forward(0.25);
-        sleep(100);
+        sleep(1250);
 
         drivetrain.right(0.5);
-        sleep(1500);
-
-        drivetrain.forward(0.5);
-        sleep(500);
+        sleep(1750);
 
         telemetry.update();
     }

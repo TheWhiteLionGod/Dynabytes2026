@@ -15,13 +15,13 @@ public class BlueRearLeaveAndPark extends Dynawheels {
     @Override
     public void run() {
         drivetrain.forward(0.25);
-        sleep(100);
+        sleep(1250);
 
         drivetrain.left(0.5);
         sleep(1500);
 
         drivetrain.forward(0.5);
-        sleep(1500);
+        sleep(2000);
 
         drivetrain.left(0.25);
         sleep(250);

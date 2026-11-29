@@ -83,6 +83,12 @@ public class Shooter {
         this.power = Math.min(1, Math.max(power, 0));
     }
 
+    public boolean isRunning() {
+        if (ShooterConstants.mode == ShooterConstants.ShootingMode.POWER)
+            return shooter.getPower() != 0;
+        return shooter.getVelocity() != 0;
+    }
+
     public void stop() {
         shooter.setPower(0);
         telemetry.addData("Shooter", "Stopped");
