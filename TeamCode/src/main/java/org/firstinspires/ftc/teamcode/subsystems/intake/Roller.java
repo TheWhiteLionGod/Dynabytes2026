@@ -9,7 +9,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 public class Roller {
     @Config
     public static class RollerConstants {
-        public static double POWER = 0.6;
+        public static double POWER = 0.5;
     }
 
     private final DcMotorEx roller;

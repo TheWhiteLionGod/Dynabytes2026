@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.subsystems.intake.Roller;
 import org.firstinspires.ftc.teamcode.subsystems.outtake.Shooter;
 
 @TeleOp(name="Two Player Controller", group="Controller")
@@ -40,8 +41,23 @@ public class TwoPlayerCtrl extends Dynawheels {
                 headLight.off();
             }
 
-            if (gamepad1.yWasPressed()) shooter.setPower(shooter.getPower() + 0.01);
-            else if (gamepad1.aWasPressed()) shooter.setPower(shooter.getPower() - 0.01);
+            if (gamepad1.yWasPressed()) {
+                shooter.setPower(shooter.getPower() + 0.01);
+                shooter.start();
+            }
+            else if (gamepad1.aWasPressed()) {
+                shooter.setPower(shooter.getPower() - 0.01);
+                shooter.start();
+            }
+
+            if (gamepad1.xWasPressed()) {
+                Roller.RollerConstants.POWER += 0.01;
+                roller.forward();
+            }
+            else if (gamepad1.bWasPressed()) {
+                Roller.RollerConstants.POWER -= 0.01;
+                roller.forward();
+            }
 
             if (gamepad2.dpadUpWasPressed() && shooter.isRunning()) {
                 pollenStopper.up();
@@ -52,6 +68,8 @@ public class TwoPlayerCtrl extends Dynawheels {
                 headLight.off();
             }
 
+            telemetry.addData("Shooter Power", shooter.getPower());
+            telemetry.addData("Roller Power", Roller.RollerConstants.POWER);
             telemetry.update();
         }
     }

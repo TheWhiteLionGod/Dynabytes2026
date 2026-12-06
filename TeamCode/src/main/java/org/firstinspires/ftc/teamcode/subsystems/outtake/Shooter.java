@@ -13,8 +13,8 @@ public class Shooter {
     public static class ShooterConstants {
         public static PIDFCoefficients PIDF = new PIDFCoefficients();
         public static double DEFAULT_SHOOTING_VEL = 3000;
-        public static double DEFAULT_SHOOTING_PWR = 0.675;
-        public static double DEFAULT_REVERSE_PWR = 0.675;
+        public static double DEFAULT_SHOOTING_PWR = 0.665;
+        public static double DEFAULT_REVERSE_PWR = 0.665;
         public static ShootingMode mode = ShootingMode.ENCODER;
 
         public enum ShootingMode {

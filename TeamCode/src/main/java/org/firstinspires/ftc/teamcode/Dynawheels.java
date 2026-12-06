@@ -34,6 +34,20 @@ public abstract class Dynawheels extends LinearOpMode {
         cleanup();
     }
 
+    /**
+     * Hardware Configuration on Physical Robot
+     * Control Hub:
+     * DC Motor 0 - BL
+     * DC Motor 2 - FL
+     * Servo 0 - pgate
+     * Expansion Hub:
+     * DC Motor 0 - FR
+     * DC Motor 1 - BR
+     * DC Motor 2 - Shooter
+     * DC Motor 3 - Roller
+     * Servo 0 - PollenLight
+     */
+
     public void config() {
         drivetrain = new RobotDrive(hardwareMap, telemetry);
         imu = new ImuSensor(hardwareMap, telemetry);
